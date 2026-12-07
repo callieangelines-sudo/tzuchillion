@@ -251,10 +251,7 @@ function descend(t,ans,P,M){document.activeElement&&document.activeElement.blur(
   el.querySelector('#land').innerHTML=`<div class="big title pop" style="font-size:clamp(34px,6vw,76px)">${esc(ans)}</div><div class="mid pop" style="animation-delay:.15s"><b style="color:${TIERS[t].c}">+${P} pt${P>1?'s':''}</b>${t===5?' · 🌟 ONE IN A TZUCHILLION!':''}</div><div class="small pop" style="animation-delay:.4s">tap to continue</div>`;
   setTimeout(()=>{const go=()=>{if(el._done)return;el._done=1;el.remove();removeEventListener('keydown',kd);column();revealPrompt()};el.onclick=go;var kd=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};addEventListener('keydown',kd)},350)};
  requestAnimationFrame(step)}
-function revealPrompt(){const p=G.ps[G.k];const got=new Set(G.ans.map(a=>a.i));
- const rows=[5,4,3,2,1].filter(t=>p.a.some(a=>a[1]===t)).map(t=>`<div class="rz" style="--c:${TIERS[t].c}"><b>${TIERS[t].e} ${TIERS[t].n} · ${pts(p,t)} pt${pts(p,t)>1?'s':''}</b><span>${p.a.map((a,i)=>a[1]===t?(got.has(i)?`<span class="got">${esc(a[0])}</span>`:esc(a[0])):null).filter(Boolean).join(' · ')}</span></div>`).join('');
- sonar();ov(`<div class="mid">${esc(p.q)}</div><div class="small">All accepted answers — yours is highlighted</div><div class="reveal">${rows}</div><div class="choices"><button class="go" id="nx">${G.k<6?'Next prompt →':'🏁 See my dive →'}</button></div>`,{click:false});
- $('#nx').onclick=()=>{ovClose();G.k++;if(G.k<7)prompt0();else end()}}
+function revealPrompt(){G.k++;if(G.k<7)prompt0();else end()}
 function shareText(){return `🦐 TZUCHILLION · ${G.score[0]} pts · ${G.depth[0].toLocaleString()} m\n${G.res.map(t=>t?TIERS[t].e:'❌').join('')}`}
 function end(){G.phase='end';setSea(5);column();$('#hdr').textContent='Dive complete';
  S.rounds=(S.rounds||0)+1;const pb=G.score[0]>(S.best||0);if(pb)S.best=G.score[0];save();
